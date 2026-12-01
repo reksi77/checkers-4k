@@ -6,7 +6,7 @@ F="abcdefgh"
 R=[i//4 for i in range(32)]
 C=[(i%4)*2+R[i]%2 for i in range(32)]
 NB=[[(r*4+(c-r%2)//2,dr,dc)for dr,dc in((1,-1),(1,1),(-1,-1),(-1,1))for r,c in((R[i]+dr,C[i]+dc),)if 0<=r<8 and 0<=c<8 and c%2==r%2]for i in range(32)]
-T={};ND=0;BUD=15000
+T={};ND=0;BUD=30000
 class A(Exception):pass
 def J(b,i,p,f,w):
  o=[]
@@ -44,7 +44,7 @@ def P(b,v):
  for a,c in zip(v,v[1:]):
   if abs(R[c]-R[a])==2:
    r=(R[a]+R[c])//2;f=(C[a]+C[c])//2;q[r*4+(f-r%2)//2]='.'
- q[v[-1]]=p
+ q[v[-1]]='B' if p=='b' and R[v[-1]]==7 else 'W' if p=='w' and R[v[-1]]==0 else p
  return q
 def S(b,s,d,a,e,y):
  global ND
@@ -73,6 +73,7 @@ def D(b,s):
  global ND
  T.clear()
  m=G(b,s)
+ if not m:return(0,)
  if len(m)==1:return m[0]
  ND=0;p=m[0]
  for d in range(2,13):
