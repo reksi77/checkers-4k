@@ -6,7 +6,7 @@ F="abcdefgh"
 R=[i//4 for i in range(32)]
 C=[(i%4)*2+R[i]%2 for i in range(32)]
 NB=[[(r*4+(c-r%2)//2,dr,dc)for dr,dc in((1,-1),(1,1),(-1,-1),(-1,1))for r,c in((R[i]+dr,C[i]+dc),)if 0<=r<8 and 0<=c<8 and c%2==r%2]for i in range(32)]
-T={};ND=0;BUD=30000
+T={};ND=0;BUD=18000
 class A(Exception):pass
 def J(b,i,p,f,w):
  o=[]
@@ -33,11 +33,11 @@ def G(b,s):
 def E(b):
  s=0
  for i,p in enumerate(b):
-  n=3 if 2<=C[i]<6 else 0
-  if p=='b':s+=100+5*R[i]+n+(6 if R[i]==0 else 0)
-  elif p=='B':s+=176+n
-  elif p=='w':s-=100+5*(7-R[i])+n+(6 if R[i]==7 else 0)
-  elif p=='W':s-=176+n
+  n=4 if 2<=C[i]<6 else 0
+  if p=='b':s+=100+7*R[i]+n+(8 if R[i]==0 else 0)+(12 if R[i]==6 else 0)
+  elif p=='B':s+=250+n
+  elif p=='w':s-=100+7*(7-R[i])+n+(8 if R[i]==7 else 0)+(12 if R[i]==1 else 0)
+  elif p=='W':s-=250+n
  return s
 def P(b,v):
  q=b[:];p=q[v[0]];q[v[0]]='.'
@@ -59,7 +59,7 @@ def S(b,s,d,a,e,y):
  if not m:return-99999+y
  z=[x for x in m if abs(R[x[1]]-R[x[0]])==2]
  if d<=0 and not z:
-  v=E(b);return v if s=='b'else-v
+  v=E(b);return (v if s=='b' else -v)+8
  m.sort(key=lambda x:(x!=t[3]if t else 1,-len(x)))
  h=-99999;g=m[0];a0=a
  for x in m:
