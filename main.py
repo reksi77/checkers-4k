@@ -76,7 +76,7 @@ def D(b,s):
  if not m:return(0,)
  if len(m)==1:return m[0]
  ND=0;p=m[0]
- for d in range(2,13):
+ for d in range(2,21):
   try:
    o='w'if s=='b'else'b';h=-99999;g=m[0]
    for x in m:
